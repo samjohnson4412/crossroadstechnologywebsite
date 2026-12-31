@@ -10,7 +10,7 @@ export const site = {
   city: 'Tampa, FL 33635',
   legalName: 'Crossroads Tech & Travel Group, Inc.',
   // Used in the markup search engines read. Keep in step with `hours` below.
-  opens: '08:00',
+  opens: '09:00',
   closes: '17:00',
   profiles: [
     'https://www.google.com/maps?cid=12543056882038764286',
@@ -18,7 +18,7 @@ export const site = {
     'https://www.bbb.org/us/fl/tampa/profile/information-technology-services/crossroads-technology-0653-90461652',
   ],
   map: 'https://maps.google.com/?q=6706+Camden+Bay+Dr+STE+205+Tampa+FL+33635',
-  hours: 'Monday – Friday, 8:00am – 5:00pm ET',
+  hours: 'Monday – Friday, 9:00am – 5:00pm ET',
   analyticsId: 'G-X9D95N1M4E',
   pageSense: 'https://cdn.pagesense.io/js/crossroadstechtravelgroup/4da77acedf1e42d1ae6c36791c4f6985.js',
   salesIq: 'https://salesiq.zohopublic.com/widget?wc=siqed74ab38f92719b16e76926899cf782b594082034431c59e0e7c4df06394bde5b7bff7fb27afcea6a4496459acd880b6',
