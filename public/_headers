@@ -1,0 +1,11 @@
+/images/*
+  Cache-Control: public, max-age=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# Keep temporary preview addresses out of search results
+https://:project.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex
