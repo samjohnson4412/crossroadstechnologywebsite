@@ -61,7 +61,7 @@ function footer(pages) {
           <li>${icon('phone', 18)}<a href="${site.tel}">${site.phone}</a></li>
           <li>${icon('mail', 18)}<a href="mailto:${site.sales}">${site.sales}</a></li>
           <li>${icon('clock', 18)}<span>${site.hours}</span></li>
-          <li>${icon('check', 18)}<span>Licensed &amp; insured</span></li>
+          <li>${icon('check', 18)}<span>Insured</span></li>
           <li>${icon('check', 18)}<a href="/about">Authorized Microsoft, Google, Cisco &amp; Adobe partner</a></li>
         </ul>
       </div>
