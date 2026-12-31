@@ -27,12 +27,10 @@ export const nav = [
 export const services = [
   ['/services/managed-it-services', 'Managed IT'],
   ['/services/networking-wifi', 'Networking & Wi-Fi'],
-  ['/services/structured-cabling', 'Low-Voltage Cabling'],
   ['/services/security-cameras', 'Security Cameras'],
   ['/services/audio-visual', 'Audio Visual'],
   ['/services/microsoft-365', 'Microsoft 365'],
   ['/services/internet-phone-systems', 'Internet & Phones'],
-  ['/services/access-control', 'Access Control'],
   ['/services/point-of-sale', 'Point of Sale'],
   ['/services/home-theater', 'Home Theater'],
   ['/services/technology-audits', 'Technology Audits'],
@@ -42,7 +40,6 @@ export const industries = [
   '/industries/schools',
   '/industries/churches',
   '/industries/law-firms',
-  '/industries/retail-construction',
 ];
 
 export const areas = [

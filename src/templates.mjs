@@ -54,8 +54,8 @@ function footer(pages) {
     <div class="footer-top">
       <div>
         ${logo('logo-white')}
-        <p class="footer-tag">One technology contractor, accountable end to end.</p>
-        <p class="footer-about">A Tampa Bay managed IT and low-voltage contractor. One team for your network, cabling, cameras, AV and cloud, run by the people who do the work.</p>
+        <p class="footer-tag">One technology company, accountable end to end.</p>
+        <p class="footer-about">A Tampa Bay managed IT company. One team for your network, cameras, AV and cloud, run by the people who do the work.</p>
         <ul class="footer-contact">
           <li>${icon('pin', 18)}<a href="${site.map}">${site.street}, ${site.city}</a></li>
           <li>${icon('phone', 18)}<a href="${site.tel}">${site.phone}</a></li>
@@ -213,9 +213,9 @@ function home(page, pages) {
   return `<section class="hero">
   <div class="wrap hero-split">
     <div>
-      <p class="eyebrow">Tampa Bay · Managed IT &amp; Low-Voltage</p>
+      <p class="eyebrow">Tampa Bay · Managed IT &amp; Networking</p>
       <h1>Designed, installed and supported by <span>the same team</span>.</h1>
-      <p class="lede">We’re a Tampa technology contractor for small and mid-sized businesses. We design, install and support networks and Wi-Fi, cabling, security cameras, access control, AV and Microsoft 365, and we pick up the phone when something breaks.</p>
+      <p class="lede">We’re a Tampa technology company for small and mid-sized businesses. We design, install and support networks and Wi-Fi, security cameras, AV and Microsoft 365, and we pick up the phone when something breaks.</p>
       <div class="actions">
         <a class="btn btn-cyan" href="/contact">Get a quote</a>
         ${callButton('btn-ghost')}
@@ -231,7 +231,7 @@ function home(page, pages) {
 </section>
 <section class="section">
   <div class="wrap">
-    ${heading('One contractor for the whole technology stack', 'A lot of offices end up with a cabling company, an IT company, a camera installer and an ISP who all point at each other. We do all of it, so there’s one number to call.')}
+    ${heading('One company for your everyday technology', 'A lot of offices end up with an IT company, a camera company, a phone vendor and an ISP who all point at each other. We bring them together, so there’s one number to call.')}
     ${cards(pages, services.slice(0, 8).map(([p]) => p))}
     <a class="more more-lg" href="/services">See all ${services.length} services${icon('arrow')}</a>
   </div>
@@ -258,8 +258,8 @@ function home(page, pages) {
 </section>
 <section class="section">
   <div class="wrap">
-    ${heading('Industries we know well', 'Most of our clients fall into four groups. We know their buildings, their busy seasons and the software they run.', 'center')}
-    ${cards(pages, industries)}
+    ${heading('Industries we know well', 'Most of our clients fall into three groups. We know their buildings, their busy seasons and the software they run.', 'center')}
+    ${cards(pages, industries, 'cols-3')}
   </div>
 </section>
 ${partnersSection()}
@@ -283,7 +283,7 @@ function contact(page, pages) {
   <div class="wrap contact-cols">
     <div class="contact-info">
       <h2>Get in touch</h2>
-      <p>For anything physical, like cabling, cameras or AV, we’ll come see the space before we quote it. Physical work can’t be priced accurately from a phone call, and a quote that pretends otherwise turns into a change order.</p>
+      <p>For anything physical, like cameras or AV, we’ll come see the space before we quote it. Physical work can’t be priced accurately from a phone call, and a quote that pretends otherwise turns into a change order.</p>
       <ul class="contact-list">
         ${item('phone', site.phone, site.hours, site.tel)}
         ${item('mail', site.sales, 'New projects and quotes', `mailto:${site.sales}`)}
@@ -348,7 +348,7 @@ const routes = {
   '/about': (p, all) => `${pageHead(p, all)}\n${split(p, all)}\n${partnersSection()}\n${cta(p.cta)}`,
   '/contact': contact,
   '/services': servicesIndex,
-  '/industries': indexPage(industries, 'cols-2'),
+  '/industries': indexPage(industries, 'cols-3'),
   '/service-areas': indexPage(areas.map(([p]) => p), 'cols-3', 'View area'),
   '/privacy': legal,
   '/terms': legal,
