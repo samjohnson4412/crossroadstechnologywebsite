@@ -8,6 +8,15 @@ export const site = {
   support: 'support@crossroadstechnology.co',
   street: '6706 Camden Bay Dr. STE 205',
   city: 'Tampa, FL 33635',
+  legalName: 'Crossroads Tech & Travel Group, Inc.',
+  // Used in the markup search engines read. Keep in step with `hours` below.
+  opens: '08:00',
+  closes: '17:00',
+  profiles: [
+    'https://www.google.com/maps?cid=12543056882038764286',
+    'https://www.yelp.com/biz/crossroads-technology-tampa',
+    'https://www.bbb.org/us/fl/tampa/profile/information-technology-services/crossroads-technology-0653-90461652',
+  ],
   map: 'https://maps.google.com/?q=6706+Camden+Bay+Dr+STE+205+Tampa+FL+33635',
   hours: 'Monday – Friday, 8:00am – 5:00pm ET',
   analyticsId: 'G-X9D95N1M4E',
@@ -52,11 +61,23 @@ export const areas = [
 
 export const clients = ['ITD Cloud', 'iDogCam', 'Helium Mobile', 'Florida Lantern Project'];
 
-export const review = {
-  quote: 'I sent in a ticket on a Friday afternoon for an issue regarding accessing my files on my laptop. Before noon on Saturday Sam had fixed it for me, allowing me to be able to handle a few things over the weekend without having to go into the office. I can’t recommend Crossroads Technology enough!',
-  name: 'Cady Nessralla',
-  who: 'Small law firm · Tampa Bay',
-  source: 'Google review',
+// Google reviews, quoted word for word. "…" marks a cut.
+export const reviews = {
+  office: {
+    quote: 'I sent in a ticket on a Friday afternoon for an issue regarding accessing my files on my laptop. Before noon on Saturday Sam had fixed it for me, allowing me to be able to handle a few things over the weekend without having to go into the office. I can’t recommend Crossroads Technology enough!',
+    name: 'Cady Nessralla',
+    who: 'Small law firm · Tampa Bay',
+  },
+  legal: {
+    quote: 'I work at a small law firm that constantly needs IT assistance with all of the systems the legal field uses that are constantly updating and changing, with transferring and storing enormous data files … Crossroads Technology, and more specifically Sam, has always been extremely helpful and responsive.',
+    name: 'Cady Nessralla',
+    who: 'Small law firm · Tampa Bay',
+  },
+  event: {
+    quote: 'We worked with Sam at Crossroads as our A/V guy for an event and he was excellent. His calm presence and knowledge … made the event so much better and took so much pressure off our shoulders.',
+    name: 'Julie Wood',
+    who: 'Event AV',
+  },
 };
 
 export const comparison = [

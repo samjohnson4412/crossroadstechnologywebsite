@@ -30,7 +30,7 @@ writeFileSync(join(dist, 'main.js'), readFileSync(join(root, 'src/main.js'), 'ut
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${Object.keys(pages).map((p) => `  <url><loc>${site.url}${p}</loc></url>`).join('\n')}
+${Object.keys(pages).map((p) => `  <url><loc>${site.url}${p}</loc>${pages[p].updated ? `<lastmod>${pages[p].updated}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `);
 console.log(`Built ${Object.keys(pages).length} pages`);

@@ -123,16 +123,19 @@ h3{font-size:var(--h3);line-height:1.3;letter-spacing:-.012em;font-weight:700;co
 .more{display:inline-flex;align-items:center;gap:7px;padding-top:16px;font-size:14.7px;line-height:1.4;letter-spacing:-.02em;font-weight:700;color:var(--blue)}
 .more img{width:16px;height:16px}
 .more-lg{gap:8px;padding-top:30px}
+.more-light{color:#fff}
 .more-lg img{width:17px;height:17px}
 
 /* Review */
 .review{max-width:900px;margin:0 auto}
 .review .mark{height:36px;font-size:80px;line-height:36px;font-weight:800;color:var(--cyan)}
-.review blockquote{margin:14px 0;font-size:26px;line-height:1.45;letter-spacing:-.012em;font-weight:500;color:var(--ink)}
+.review blockquote{margin:14px 0;font-size:21px;line-height:1.45;letter-spacing:-.012em;font-weight:500;color:var(--ink)}
 .review figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-top:6px}
 .stars{font-size:18px;line-height:1.2;letter-spacing:.06em;color:#f5b301}
-@media (max-width:991.98px){.review blockquote{font-size:23px}}
 @media (max-width:767.98px){.review blockquote{font-size:20px}}
+
+.reviews{display:grid;grid-template-columns:1.35fr 1fr;gap:64px;align-items:start}
+@media (max-width:991.98px){.reviews{grid-template-columns:minmax(0,1fr);gap:48px}}
 
 /* Comparison */
 .different{background:var(--navy)}
@@ -214,6 +217,11 @@ a.chip:hover{background:var(--tint);box-shadow:inset 0 0 0 1px #c3d6f5}
 .prose ul{list-style:none}
 .prose li{position:relative;padding-left:1.26em}
 .prose li::before{content:"•";position:absolute;left:0}
+.prose ol{margin:14px 0 0;padding-left:1.4em}
+.prose ol li{padding-left:.2em}
+.prose ol li::before{content:none}
+.prose p+ul{margin-top:8px}
+.prose li+li{margin-top:4px}
 .prose.lead p{font-size:19px;line-height:1.6;letter-spacing:-.02em;color:var(--lead)}
 .prose.story *+p{margin-top:14px}
 .prose.story *+h2{margin-top:50px}

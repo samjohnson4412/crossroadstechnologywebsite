@@ -1,4 +1,4 @@
-import { site, nav, services, industries, areas, clients, review, comparison, partners } from './site.mjs';
+import { site, nav, services, industries, areas, clients, reviews, comparison, partners } from './site.mjs';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -163,22 +163,25 @@ function pageHead(page, pages) {
 </section>`;
 }
 
+const reviewCard = (r) => `<figure class="review-card"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>${esc(r.quote)}</blockquote><figcaption class="meta">${r.name}, Google review</figcaption></figure>`;
+
 // Article body. The first paragraph is styled as a lead. Markers:
 //   <!-- services -->            the full service list
 //   <!-- chips: One | Two -->    a row of place names
-//   <!-- review -->              the customer review
+//   <!-- review: legal -->       a review from src/site.mjs
 function article(page, pages) {
   if (page.path === '/about') return `<div class="prose story">\n${page.body}\n</div>`;
   const end = page.body.indexOf('</p>') + 4;
   const parts = [`<div class="prose lead">${page.body.slice(0, end)}</div>`];
   for (const part of page.body.slice(end).split(/(<!--.*?-->)/)) {
     const chips = part.match(/^<!-- chips: (.*) -->$/);
+    const reviewKey = part.match(/^<!-- review: (.*) -->$/);
     if (part === '<!-- services -->') {
       parts.push(`<ul class="service-list">
         ${services.map(([p]) => `<li><a href="${p}">${esc(pages[p].card.title)}</a><p class="small">${esc(pages[p].card.text)}</p></li>`).join('\n        ')}
       </ul>`);
-    } else if (part === '<!-- review -->') {
-      parts.push(`<figure class="review-card"><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><blockquote>${esc(review.quote)}</blockquote><figcaption class="meta">${review.name}</figcaption></figure>`);
+    } else if (reviewKey) {
+      parts.push(reviewCard(reviews[reviewKey[1]]));
     } else if (chips) {
       parts.push(`<ul class="chips">${chips[1].split(' | ').map((c) => `<li class="chip">${esc(c)}</li>`).join('')}</ul>`);
     } else if (part.trim()) parts.push(`<div class="prose">${part.trim()}</div>`);
@@ -214,7 +217,7 @@ function home(page, pages) {
   <div class="wrap hero-split">
     <div>
       <p class="eyebrow">Tampa Bay · Managed IT &amp; Networking</p>
-      <h1>Designed, installed and supported by <span>the same team</span>.</h1>
+      <h1>Managed IT for Tampa Bay businesses, from <span>the same team</span>.</h1>
       <p class="lede">We’re a Tampa technology company for small and mid-sized businesses. We design, install and support networks and Wi-Fi, security cameras, AV and Microsoft 365, and we pick up the phone when something breaks.</p>
       <div class="actions">
         <a class="btn btn-cyan" href="/contact">Get a quote</a>
@@ -237,15 +240,16 @@ function home(page, pages) {
   </div>
 </section>
 <section class="section-lg tint">
-  <figure class="review">
-    <div class="mark" aria-hidden="true">“</div>
-    <blockquote>${esc(review.quote)}</blockquote>
-    <figcaption>
-      <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-      <div><h3>${review.name}</h3><p class="meta">${review.who}</p></div>
-      <p class="meta">${review.source}</p>
-    </figcaption>
-  </figure>
+  <div class="wrap reviews">
+    ${[reviews.office, reviews.event].map((r) => `<figure class="review">
+      <div class="mark" aria-hidden="true">“</div>
+      <blockquote>${esc(r.quote)}</blockquote>
+      <figcaption>
+        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <div><h3>${r.name}</h3><p class="meta">${r.who} · Google review</p></div>
+      </figcaption>
+    </figure>`).join('\n    ')}
+  </div>
 </section>
 <section class="section-lg different">
   <div class="wrap">
@@ -254,6 +258,7 @@ function home(page, pages) {
       <div class="compare-row compare-head"><p class="eyebrow">Typical IT provider</p><p class="eyebrow">Crossroads Technology</p></div>
       ${comparison.map(([a, b]) => `<div class="compare-row"><div class="no">${I.x}<p>${esc(a)}</p></div><div class="yes">${I.check}<p>${esc(b)}</p></div></div>`).join('\n      ')}
     </div>
+    <a class="more more-lg more-light" href="/about">Who we are and how we got started${icon('arrow')}</a>
   </div>
 </section>
 <section class="section">
@@ -356,6 +361,49 @@ const routes = {
   '/404': () => `<section class="not-found"><h2>Page not found</h2><p>This page doesn’t exist or has moved.</p><a class="btn btn-cyan" href="/">Back to home</a></section>`,
 };
 
+const toLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
+// Structured data: who the business is, what this page offers, and where it sits.
+function structuredData(page, pages) {
+  const id = `${site.url}/#business`;
+  const cities = areas.map(([, label]) => ({ '@type': 'City', name: label }));
+  const graph = [{
+    '@type': 'ProfessionalService',
+    '@id': id,
+    name: site.name,
+    legalName: site.legalName,
+    url: `${site.url}/`,
+    description: pages['/'].description,
+    telephone: '+18139215733',
+    email: site.sales,
+    logo: `${site.url}/images/logo.svg`,
+    image: `${site.url}/images/social.jpg`,
+    foundingDate: '2024-04-01',
+    address: { '@type': 'PostalAddress', streetAddress: site.street, addressLocality: 'Tampa', addressRegion: 'FL', postalCode: '33635', addressCountry: 'US' },
+    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: site.opens, closes: site.closes },
+    areaServed: cities,
+    sameAs: site.profiles,
+  }];
+  if (page.path === '/') graph.push({ '@type': 'WebSite', '@id': `${site.url}/#website`, url: `${site.url}/`, name: site.name, publisher: { '@id': id } });
+  const [, section, slug] = page.path.split('/');
+  if (slug) {
+    const city = section === 'service-areas' && cities.find((c) => c.name.startsWith(page.crumb));
+    graph.push({
+      '@type': 'Service',
+      name: section === 'services' ? page.card.title : page.heading,
+      description: page.description,
+      url: site.url + page.path,
+      provider: { '@id': id },
+      areaServed: city || cities,
+    });
+  }
+  if (page.crumb) {
+    const trail = [['/', 'Home'], ...(slug ? [['/' + section, pages['/' + section].crumb]] : []), [page.path, page.crumb]];
+    graph.push({ '@type': 'BreadcrumbList', itemListElement: trail.map(([path, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site.url + path })) });
+  }
+  return toLd({ '@context': 'https://schema.org', '@graph': graph });
+}
+
 export function render(page, pages) {
   const main = (routes[page.path] || detail)(page, pages);
   const url = site.url + page.path;
@@ -378,7 +426,8 @@ ${missing ? '<meta name="robots" content="noindex">' : `<meta name="description"
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(page.title)}">
 <meta name="twitter:description" content="${esc(page.description)}">
-<meta name="twitter:image" content="${image}">`}
+<meta name="twitter:image" content="${image}">
+${structuredData(page, pages)}`}
 <link rel="icon" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css">

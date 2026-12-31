@@ -7,6 +7,10 @@ A static site served by a Cloudflare Worker. The Worker only handles the quote f
 - `src/templates.mjs`: page layouts. `public/styles.css`: design.
 - `worker/index.js`: emails quote requests to `LEADS_TO`, set in `wrangler.jsonc`.
 
+Page settings can include `updated` (a date), which goes in the sitemap. Change it when the
+page text changes. Business hours are in `src/site.mjs` twice: `hours` is what people see,
+`opens`/`closes` is what search engines read.
+
 ## Commands
 
 - `npm run dev`: preview at http://localhost:8787 (the form shows an error unless a Resend key is set, see below)
