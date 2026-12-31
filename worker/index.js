@@ -11,6 +11,23 @@ const FIELDS = {
 const FALLBACK = 'That didn’t go through. Please call (813) 921-5733 or email sales@crossroadstechnology.co.';
 const reply = (status, body) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 
+async function sendLead(lead, env) {
+  if (!env.RESEND_API_KEY) throw new Error('RESEND_API_KEY is not set');
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      from: `Crossroads website <${env.LEADS_FROM}>`,
+      to: [env.LEADS_TO],
+      reply_to: lead.email,
+      subject: `Quote request: ${lead.business || lead.name}`,
+      text: Object.entries(FIELDS).filter(([key]) => lead[key]).map(([key, [label]]) => `${label}: ${lead[key]}`).join('\n'),
+    }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) throw new Error(`Resend returned ${response.status}: ${await response.text()}`);
+}
+
 async function contact(request, env) {
   if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } });
   const origin = request.headers.get('origin');
@@ -43,15 +60,9 @@ async function contact(request, env) {
   }
 
   try {
-    await env.EMAIL.send({
-      to: env.LEADS_TO,
-      from: { email: env.LEADS_FROM, name: 'Crossroads website' },
-      replyTo: lead.email,
-      subject: `Quote request: ${lead.business || lead.name}`,
-      text: Object.entries(FIELDS).filter(([key]) => lead[key]).map(([key, [label]]) => `${label}: ${lead[key]}`).join('\n'),
-    });
+    await sendLead(lead, env);
   } catch (error) {
-    console.error('Lead email failed', error.code, error.message);
+    console.error('Lead email failed:', error.message);
     return reply(502, { ok: false, error: FALLBACK });
   }
   return reply(200, { ok: true });

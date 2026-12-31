@@ -9,12 +9,18 @@ A static site served by a Cloudflare Worker. The Worker only handles the quote f
 
 ## Commands
 
-- `npm run dev`: preview at http://localhost:8787 (form emails are simulated, not sent)
+- `npm run dev`: preview at http://localhost:8787 (the form shows an error unless a Resend key is set, see below)
 - `npm run deploy`: publish to Cloudflare
 
-## Before the form can send email
+## Form email
 
-1. In Cloudflare, go to Compute > Email Service > Email Sending and onboard `crossroadstechnology.co`.
-2. On the free Workers plan, also add and verify the `LEADS_TO` address as a destination address.
+Quote requests are sent with [Resend](https://resend.com).
+
+1. In Resend, add and verify the domain `crossroadstechnology.co`.
+2. Create an API key with sending access only.
+3. In Cloudflare, open this Worker's settings and add the key as a secret named `RESEND_API_KEY`.
+
+Never put the key in this repository. To send real email from a local preview,
+put `RESEND_API_KEY=...` in a `.dev.vars` file, which Git ignores.
 
 Analytics and chat load only on crossroadstechnology.co, not on previews.
